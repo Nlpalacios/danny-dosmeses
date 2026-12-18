@@ -118,82 +118,130 @@ const fotos = [
 
 const frasesIniciales = [
     "Toca la pantalla",
-    "Hola Amor",
-    "Se que tenemos momentos buenos y momentos malos. Se que es normal en una relacion",
-    "Pero queria que tuvieras esto",
-    "Para recordarte cuanto te amo y que aunque tengamos momentos dificiles, que no olvides lo que siento por ti",
-    "Leelo siempre que quieras acordarte de eso",
-    "O cuando sea tan bobo como para no decirtelo",
     "Te amo mucho"
 ]
 
-const perdon = [
-    "Durante estos meses me has hecho sentir tanto, no porque fueras mi primera novia, sino por reflejar mucho de lo que anhelaba",
-    "Por ser tan especial conmigo y tenerme en cuenta",
-    "Se que hay algunas cosas que para mi son complicadas por nunca haberlo hecho",
-    "Pero creeme que lo intento y que quiero mejorar",
-    "Quiero que te sientas comoda y feliz conmigo",
-    "Se que debemos mejorar mucho, aprender del otro y creeme que estoy dispuesto a ello",
-    "Eres tan dulce conmigo que no se como agradecertelo",
-    "Amo tantas cosas de ti, quisiera que te vieras con mis ojos y supieras todo lo que siento por ti",
-    "El como te veo, tu hermosa sonrisa, tus expresiones, tu manera de reir, tus ojitos",
-    "Que creeme que todo se me soluciona al verte",
-    "Eres una mujer muy especial, siempre te dire que la persona que este contigo es muy afortunada",
-    "Yo soy el mas afortunado",
-    "Espero que por lo que haya hecho me perdones y mas que todo que podamos mejorar con esto",
-    "Espero que te haya dicho todas esas cosas lindas que siento por ti",
-    "Pero si no lo hice, creeme que no hay nada malo en ti, en como te sientas",
-    "Eres la mas especial y la mejor mujer que tengo en mi vida",
-    "Te amo mucho"
-]
+const DiccionarioFechas = {
+    "20-12-2026": ["Feliz Domingo Mi Amor",
+                "Espero te haya ido supeeeer bien en ese viaje",
+                "Solo con escribirte esto me da tristecita saber que estaremos lejos",
+                "Hice esta bobadita para ti",
+                "Ya te extraño muchisimo mi amor",
+                "Lo quise hacer para que desde aqui hasta el 31 de diciembre tengas mensajitos mios",
+                "Recordandote cada dia lo mucho que te amo",
+                "Y lo mucho que te estare extrañando",
+                "Cada dia abrelo y siempre seran mensajitos nuevos",
+                "Te amo mucho mi amor"
+            ],
+    "21-12-2026": [],
+    "22-12-2026": [],
+    "23-12-2026": [],
+    "24-12-2026": [],
+}
+    
 
-const content = document.getElementById("content");
+let fotosMezcladas = shuffleArray(fotos);
+let frasesMezcladas = shuffleArray(frases);
 
 let photosIndex = 0;
 let initialIndex = 0;
-
-let probabilityText = 60;
-let initialPhrases = false;
-
-let frasesMezcladas = [...frases].sort(() => Math.random() - 0.5);
 let indiceFrase = 0;
+let indiceFecha = 0;
+const content = document.getElementById("content");
+
+const probabilityText = 60;
+let initialPhrases = true;
+
+function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getFrasesHoy() {
+    const hoyISO = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+    
+    for (const fecha of Object.keys(DiccionarioFechas)) 
+    {
+        const fechaISO = fecha.split("-").reverse().join("-");
+        if (fechaISO === hoyISO) {
+            const lista = DiccionarioFechas[fecha];
+            return Array.isArray(lista) && lista.length > 0 ? lista : null;
+        }
+    }
+    return null;
+}
+
+function renderTexto(texto) {
+    const p = document.createElement("p");
+    p.textContent = texto;
+    content.replaceChildren(p);
+}
+
+function renderFoto(src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Recuerdo juntos";
+    img.loading = "eager";
+    content.replaceChildren(img);
+}
+
 
 function showItem()
 {
-    if (!initialPhrases)
-    {
-        const item = frasesIniciales[initialIndex];
-        content.innerHTML = `<p>${item}</p>`;
-        initialIndex++
-        return
+    if (!content) return;
+
+    if (initialPhrases) {
+        renderTexto(frasesIniciales[initialIndex]);
+        initialIndex++;
+        if (initialIndex >= frasesIniciales.length) 
+        {
+            initialPhrases = false;
+        }
+        return;
     }
 
-    let probability = Math.floor(Math.random() * 100);
-    //const item = frasesMezcladas[indiceFrase];
-            const item = perdon[indiceFrase];
-            content.innerHTML = `<p>${item}</p>`;
+    const frasesHoy = getFrasesHoy();
+    if (frasesHoy) 
+    {
+        renderTexto(frasesHoy[indiceFecha]);
+        indiceFecha = (indiceFecha + 1) % frasesHoy.length;
+        return;
+    }
 
-            indiceFrase++;
+    const mostrarTexto = fotos.length === 0 || (Math.random() * 100) < probabilityText;
+    if (mostrarTexto) {
+        renderTexto(frasesMezcladas[indiceFrase]);
+        indiceFrase++;
+        if (indiceFrase >= frasesMezcladas.length) {
+            frasesMezcladas = shuffleArray(frases);
+            indiceFrase = 0;
+        }
+    } else {
+        renderFoto(fotosMezcladas[photosIndex]);
+        photosIndex++;
+        if (photosIndex >= fotosMezcladas.length) {
+            fotosMezcladas = shuffleArray(fotos);
+            photosIndex = 0;
+        }
+    }
 
-            if (indiceFrase >= perdon.length) 
-                {
-                    //frasesMezcladas = [...frases].sort(() => Math.random() - 0.5);
-                    indiceFrase = 0;
-                }
+    
 }
 
-showItem();
 
+
+//CLICK PARA EMPEZAR EL FLUJO
 document.body.addEventListener("click",()=>{
-
     showItem();
     if (!initialPhrases){
         if (initialIndex >= frasesIniciales.length)
             initialPhrases = true;
     }
-    
 });
 
-//background:#3310b1;
-//<meta name="theme-color" content="#5B8DEF">
-  //  <meta name="theme-color" content="#d675df">
+//FUNCION PRINCIPAL
+showItem();
