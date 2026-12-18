@@ -12,7 +12,7 @@ const frases = [
     "La mas graciosa",
     "Nunca pense tener algo asi, ni mucho menos sentir tanto como lo que siento por ti",
     "Te amooooooo",
-    "Se que tenemos mucho que mejorar, pero quisiera hacerlo junto a ti",
+    //"Se que tenemos mucho que mejorar, pero quisiera hacerlo junto a ti",
     "Gracias por permitirme estar contigo estos dos meses",
     "Amor si tu no me odiaras, que te gustaria hacer?",
     "Amo tu rostro",
@@ -25,7 +25,6 @@ const frases = [
     "Amo tu risa",
     "Amo tu sonrisa",
     "Amo escuchar tu voz",
-    "60 mensajitos por nuestros 60 dias juntos",
     "Quiero que veas estos mensajes para que nunca dudes de lo que siento por ti",
     "Amo lo reciproco que somos",
     "Amo como cantas",
@@ -58,8 +57,8 @@ const frases = [
     "Gracias por tanto",
     "Eres la mejor y espero siempre estes segura de que lo eres",
     "Eres perfecta",
-    "Eres mas que suficiente",
-    "Solo espero si algun dia no estoy a tu lado nunca esperes ni aceptes menos de alguien, porque mereces que alguien se esfuerce porque eres lo mejor que le va a pasar",  
+    "Eres mas que suficiente"
+    //"Solo espero si algun dia no estoy a tu lado nunca esperes ni aceptes menos de alguien, porque mereces que alguien se esfuerce porque eres lo mejor que le va a pasar",  
 ]
 
 const fotos = [
@@ -194,29 +193,35 @@ function renderFoto(src) {
     content.replaceChildren(img);
 }
 
+const btnModo = document.getElementById("btn-modo");
+let modo = "auto"; // "auto" (prioriza día si existe) | "recuerdos"
 
-function showItem()
-{
-    if (!content) return;
-
-    if (initialPhrases) {
-        renderTexto(frasesIniciales[initialIndex]);
-        initialIndex++;
-        if (initialIndex >= frasesIniciales.length) 
-        {
-            initialPhrases = false;
+function getFrasesHoy() {
+    const hoyISO = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+    for (const fecha of Object.keys(DiccionarioFechas)) {
+        const fechaISO = fecha.split("-").reverse().join("-");
+        if (fechaISO === hoyISO) {
+            const lista = DiccionarioFechas[fecha];
+            return Array.isArray(lista) && lista.length > 0 ? lista : null;
         }
+    }
+    return null;
+}
+
+function actualizarBoton() {
+    if (!btnModo) return;
+    const hayHoy = Boolean(getFrasesHoy());
+
+    if (!hayHoy) {
+        btnModo.style.display = "none";
         return;
     }
 
-    const frasesHoy = getFrasesHoy();
-    if (frasesHoy) 
-    {
-        renderTexto(frasesHoy[indiceFecha]);
-        indiceFecha = (indiceFecha + 1) % frasesHoy.length;
-        return;
-    }
+    btnModo.style.display = "inline-block";
+    btnModo.textContent = modo === "auto" ? "Ver recuerdos" : "Mensaje de hoy";
+}
 
+function showRecuerdo() {
     const mostrarTexto = fotos.length === 0 || (Math.random() * 100) < probabilityText;
     if (mostrarTexto) {
         renderTexto(frasesMezcladas[indiceFrase]);
@@ -233,14 +238,48 @@ function showItem()
             photosIndex = 0;
         }
     }
-
-    
 }
 
-//CLICK PARA EMPEZAR EL FLUJO
+function showItem() {
+    if (!content) return;
+
+    if (initialPhrases) {
+        renderTexto(frasesIniciales[initialIndex]);
+        initialIndex++;
+        if (initialIndex >= frasesIniciales.length) {
+            initialPhrases = false;
+        }
+        actualizarBoton();
+        return;
+    }
+
+    const frasesHoy = getFrasesHoy();
+    if (modo === "auto" && frasesHoy) {
+        renderTexto(frasesHoy[indiceFecha]);
+        indiceFecha = (indiceFecha + 1) % frasesHoy.length;
+        actualizarBoton();
+        return;
+    }
+
+    showRecuerdo();
+    actualizarBoton();
+}
+
+btnModo?.addEventListener("click", (e) => {
+    e.stopPropagation(); // Evita que el clic avance doble por el listener de body
+    if (modo === "auto") {
+        modo = "recuerdos";
+        showRecuerdo();
+    } else {
+        modo = "auto";
+        indiceFecha = 0;
+        showItem();
+    }
+    actualizarBoton();
+});
+
 document.body.addEventListener("click", () => {
     showItem();
 });
 
-//FUNCION PRINCIPAL
 showItem();
