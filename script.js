@@ -58,39 +58,43 @@ const frases = [
     "Eres la mejor y espero siempre estes segura de que lo eres",
     "Eres perfecta",
     "Eres mas que suficiente"
-    //"Solo espero si algun dia no estoy a tu lado nunca esperes ni aceptes menos de alguien, porque mereces que alguien se esfuerce porque eres lo mejor que le va a pasar",  
-]
+    //"Solo espero si algun dia no estoy a tu lado nunca esperes ni aceptes menos de alguien, porque mereces que alguien se esfuerce porque eres lo mejor que le va a pasar",
+];
 
 const fotos = [
+    "img/00370f1a-e5c1-4367-be06-797d90945328.JPG",
     "img/04d7abbd-d44e-4422-95b0-84b68fc06f5f.jpg",
     "img/1c99bfbc-f633-4b6e-94ea-d92a71cbba90.jpg",
-    "img/20251211_154206.jpg",
     "img/20251211_183541.jpg",
-    "img/20251221_235427.jpg",
     "img/20260106_185651.jpg",
+    "img/25863956-10b3-43bd-8c38-40979c6cdd68.JPG",
+    "img/4578f555-9e66-4155-864b-0a25babace2b.JPG",
+    "img/549aa380-53ad-4a11-913b-496446249058.JPG",
     "img/59570f23-0344-418c-8d96-4a6a8678c843.jpg",
+    "img/5f01831a-1091-4bbd-8482-3cc7b8168417.JPG",
     "img/8513b543-d52f-457a-b67b-597a57e3d2d7.jpg",
     "img/8f25e8ff-c994-4d53-ba6b-bcfe5f4f040c.jpg",
-    "img/c8a20eda-cb34-44bb-8a00-1df6a1fe97d4.jpg",
+    "img/ab7e5564-bc0c-4213-903f-a853f4434184.JPG",
+    "img/bfaa651a-e91a-4188-84a7-e15b15715d7b.JPG",
+    "img/cc3d37a2-c289-4362-acbe-5490cc7d7abc.JPG",
+    "img/d4e30fcb-d798-44da-b6f1-998e44e7beb5.JPG",
+    "img/d7f2fe51-3a9e-46c2-bf16-660944f588fc.JPG",
+    "img/fe954188-cf71-48b1-9618-e9ad31757397.JPG",
     "img/IMG_0198.jpg",
     "img/IMG_0390.jpg",
     "img/IMG_1473.jpg",
     "img/IMG_1483.jpg",
     "img/IMG_1484.jpg",
-    "img/IMG_1512.jpg",
     "img/IMG_1517.jpg",
     "img/IMG_1520.jpg",
-    "img/IMG_1560.jpg",
     "img/IMG_1566.jpg",
     "img/IMG_1570.jpg",
     "img/IMG_1572.jpg",
     "img/IMG_1785.jpg",
     "img/IMG_1788.jpg",
-    "img/IMG_1789.jpg",
     "img/IMG_1842.jpg",
     "img/IMG_1861.jpg",
     "img/IMG_1891.jpg",
-    "img/IMG_1909.jpg",
     "img/IMG_1910.jpg",
     "img/IMG_1928.jpg",
     "img/IMG_1932.jpg",
@@ -101,43 +105,56 @@ const fotos = [
     "img/IMG_1992.jpg",
     "img/IMG_1993.jpg",
     "img/IMG_1994.jpg",
-    "img/IMG_2027.jpg",
     "img/IMG_2163.jpg",
     "img/IMG_2236.jpg",
     "img/IMG_2237.jpg",
-    "img/IMG_2240.jpg",
     "img/IMG_2432.jpg",
     "img/IMG_2433.jpg",
-    "img/IMG_2434.jpg",
-    "img/IMG_2444.jpg",
     "img/IMG_2445.jpg",
     "img/IMG_2465.jpg",
-    "img/IMG_2467.jpg"
+    "img/IMG_2467.jpg",
+    "img/IMG_2597.jpg",
+    "img/IMG_2598.jpg",
+    "img/IMG_2727.jpg",
+    "img/IMG_2780.jpg",
+    "img/IMG_2845.jpg",
+    "img/IMG_2857.jpg",
+    "img/IMG_3208.jpg",
+    "img/IMG_3212.jpg",
+    "img/IMG_3489.jpg"
 ];
 
 const frasesIniciales = [
     "Toca la pantalla",
     "Te amo mucho"
-]
+];
 
 const DiccionarioFechas = {
-    "18-12-2026": ["Feliz Domingo Mi Amor",
-                "Espero te haya ido supeeeer bien en ese viaje",
-                "Solo con escribirte esto me da tristecita saber que estaremos lejos",
-                "Hice esta bobadita para ti",
-                "Ya te extraño muchisimo mi amor",
-                "Lo quise hacer para que desde aqui hasta el 31 de diciembre tengas mensajitos mios",
-                "Recordandote cada dia lo mucho que te amo",
-                "Y lo mucho que te estare extrañando",
-                "Cada dia abrelo y siempre seran mensajitos nuevos",
-                "Te amo mucho mi amor"
-            ],
-    "21-12-2026": [],
-    "22-12-2026": [],
-    "23-12-2026": [],
-    "24-12-2026": [],
-}
-    
+    "20-12-2026": [
+        "Feliz Domingo Mi Amor",
+        "Espero te haya ido supeeeer bien en ese viaje",
+        "Solo con escribirte esto me da tristecita saber que estaremos lejos",
+        "Hice esta bobadita para ti",
+        "Ya te extraño muchisimo mi amor",
+        "Lo quise hacer para que desde aqui hasta el 31 de diciembre tengas mensajitos mios",
+        "Recordandote cada dia lo mucho que te amo",
+        "Y lo mucho que te estare extrañando",
+        "Cada dia abrelo y siempre seran mensajitos nuevos",
+        "Y abajo hay un boton que se llama recuerdos, pulsalo cuando quieras leer mas mensajitos",
+        "O quieras ver fotitos de nosotros que yo mismo escogi",
+        "Te amo mucho mi amor"
+    ],
+    "21-12-2026": [
+        "Feliz Luneeeeeeeeeeees",
+        "No me imagino el calor que estara haciendo ksksks",
+        "Te extraño mucho mi corazon",
+        "Te amo demasiado",
+        "Siempre te amo un poquito mas que ayer y menos que mañana",
+        "Espero hacerte la mujer mas feliz de este mundo",
+        "Asi como tu me haces el hombre mas feliz",
+        "TE AMOOOO MI PRINCESA HERMOSA"
+    ]
+};
 
 let fotosMezcladas = shuffleArray(fotos);
 let frasesMezcladas = shuffleArray(frases);
@@ -146,10 +163,15 @@ let photosIndex = 0;
 let initialIndex = 0;
 let indiceFrase = 0;
 let indiceFecha = 0;
+
 const content = document.getElementById("content");
+const btnModo = document.getElementById("btn-modo");
 
 const probabilityText = 60;
 let initialPhrases = true;
+let modo = "auto"; // "auto" (prioriza día si existe) | "recuerdos"
+
+const cachePrecarga = new Set();
 
 function shuffleArray(arr) {
     const copy = [...arr];
@@ -160,44 +182,16 @@ function shuffleArray(arr) {
     return copy;
 }
 
-function getFrasesHoy() {
-    const hoyISO = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
-    
-    for (const fecha of Object.keys(DiccionarioFechas)) 
-    {
-        const fechaISO = fecha.split("-").reverse().join("-");
-        if (fechaISO === hoyISO) {
-            const lista = DiccionarioFechas[fecha];
-            return Array.isArray(lista) && lista.length > 0 ? lista : null;
-        }
+function getFechaActivaISO() {
+    const paramFecha = new URLSearchParams(window.location.search).get("fecha");
+    if (paramFecha && /^\d{2}-\d{2}-\d{4}$/.test(paramFecha)) {
+        return paramFecha.split("-").reverse().join("-");
     }
-    return null;
+    return new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
 }
-
-function renderTexto(texto) {
-    const p = document.createElement("p");
-    p.textContent = texto;
-    content.replaceChildren(p);
-}
-
-function renderFoto(src) {
-    const img = document.createElement("img");
-    img.src = src;
-    img.alt = "Recuerdo juntos";
-    img.loading = "eager";
-    img.onerror = () => {
-        showItem(); // Si una ruta falla, pasa al siguiente recuerdo
-    };
-
-    
-    content.replaceChildren(img);
-}
-
-const btnModo = document.getElementById("btn-modo");
-let modo = "auto"; // "auto" (prioriza día si existe) | "recuerdos"
 
 function getFrasesHoy() {
-    const hoyISO = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD
+    const hoyISO = getFechaActivaISO();
     for (const fecha of Object.keys(DiccionarioFechas)) {
         const fechaISO = fecha.split("-").reverse().join("-");
         if (fechaISO === hoyISO) {
@@ -206,6 +200,48 @@ function getFrasesHoy() {
         }
     }
     return null;
+}
+
+function precargarFoto(src) {
+    if (!src || cachePrecarga.has(src)) return;
+    cachePrecarga.add(src);
+    const img = new Image();
+    img.decoding = "async";
+    img.src = src;
+}
+
+function precargarSiguientesFotos() {
+    if (!fotosMezcladas.length) return;
+    for (let offset = 1; offset <= 3; offset++) {
+        const idx = (photosIndex + offset) % fotosMezcladas.length;
+        precargarFoto(fotosMezcladas[idx]);
+    }
+}
+
+function renderTexto(texto) {
+    const p = document.createElement("p");
+    p.textContent = texto;
+    content.replaceChildren(p);
+}
+
+async function renderFoto(src) {
+    const img = document.createElement("img");
+    img.src = src;
+    img.alt = "Recuerdo juntos";
+    img.decoding = "async";
+    img.loading = "eager";
+    img.onerror = () => {
+        showItem();
+    };
+
+    try {
+        await img.decode();
+    } catch (_) {
+        // Si aún está descargando, se muestra igual al terminar
+    }
+
+    content.replaceChildren(img);
+    precargarSiguientesFotos();
 }
 
 function actualizarBoton() {
@@ -266,7 +302,7 @@ function showItem() {
 }
 
 btnModo?.addEventListener("click", (e) => {
-    e.stopPropagation(); // Evita que el clic avance doble por el listener de body
+    e.stopPropagation();
     if (modo === "auto") {
         modo = "recuerdos";
         showRecuerdo();
