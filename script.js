@@ -121,7 +121,7 @@ const frasesIniciales = [
 ]
 
 const DiccionarioFechas = {
-    "20-12-2026": ["Feliz Domingo Mi Amor",
+    "19-12-2026": ["Feliz Domingo Mi Amor",
                 "Espero te haya ido supeeeer bien en ese viaje",
                 "Solo con escribirte esto me da tristecita saber que estaremos lejos",
                 "Hice esta bobadita para ti",
