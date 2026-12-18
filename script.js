@@ -58,6 +58,7 @@ const frases = [
     "Eres la mejor y espero siempre estes segura de que lo eres",
     "Eres perfecta",
     "Eres mas que suficiente"
+    "Mmmm actually ☝️🤓"
     //"Solo espero si algun dia no estoy a tu lado nunca esperes ni aceptes menos de alguien, porque mereces que alguien se esfuerce porque eres lo mejor que le va a pasar",
 ];
 
@@ -126,7 +127,7 @@ const fotos = [
 
 const frasesIniciales = [
     "Toca la pantalla",
-    "Te amo mucho"
+    "Te amo mucho ☝️🤓"
 ];
 
 const DiccionarioFechas = {
@@ -171,8 +172,6 @@ const probabilityText = 60;
 let initialPhrases = true;
 let modo = "auto"; // "auto" (prioriza día si existe) | "recuerdos"
 
-const cachePrecarga = new Set();
-
 function shuffleArray(arr) {
     const copy = [...arr];
     for (let i = copy.length - 1; i > 0; i--) {
@@ -202,46 +201,22 @@ function getFrasesHoy() {
     return null;
 }
 
-function precargarFoto(src) {
-    if (!src || cachePrecarga.has(src)) return;
-    cachePrecarga.add(src);
-    const img = new Image();
-    img.decoding = "async";
-    img.src = src;
-}
-
-function precargarSiguientesFotos() {
-    if (!fotosMezcladas.length) return;
-    for (let offset = 1; offset <= 3; offset++) {
-        const idx = (photosIndex + offset) % fotosMezcladas.length;
-        precargarFoto(fotosMezcladas[idx]);
-    }
-}
-
 function renderTexto(texto) {
     const p = document.createElement("p");
     p.textContent = texto;
     content.replaceChildren(p);
 }
 
-async function renderFoto(src) {
+function renderFoto(src) {
     const img = document.createElement("img");
     img.src = src;
     img.alt = "Recuerdo juntos";
-    img.decoding = "async";
     img.loading = "eager";
     img.onerror = () => {
-        showItem();
+        showItem(); // Si una ruta falla, pasa al siguiente recuerdo
     };
 
-    try {
-        await img.decode();
-    } catch (_) {
-        // Si aún está descargando, se muestra igual al terminar
-    }
-
     content.replaceChildren(img);
-    precargarSiguientesFotos();
 }
 
 function actualizarBoton() {
