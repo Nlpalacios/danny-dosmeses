@@ -186,6 +186,11 @@ function renderFoto(src) {
     img.src = src;
     img.alt = "Recuerdo juntos";
     img.loading = "eager";
+    img.onerror = () => {
+        showItem(); // Si una ruta falla, pasa al siguiente recuerdo
+    };
+
+    
     content.replaceChildren(img);
 }
 
@@ -232,15 +237,9 @@ function showItem()
     
 }
 
-
-
 //CLICK PARA EMPEZAR EL FLUJO
-document.body.addEventListener("click",()=>{
+document.body.addEventListener("click", () => {
     showItem();
-    if (!initialPhrases){
-        if (initialIndex >= frasesIniciales.length)
-            initialPhrases = true;
-    }
 });
 
 //FUNCION PRINCIPAL
