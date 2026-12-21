@@ -57,7 +57,7 @@ const frases = [
     "Gracias por tanto",
     "Eres la mejor y espero siempre estes segura de que lo eres",
     "Eres perfecta",
-    "Eres mas que suficiente"
+    "Eres mas que suficiente",
     "Mmmm actually ☝️🤓"
     //"Solo espero si algun dia no estoy a tu lado nunca esperes ni aceptes menos de alguien, porque mereces que alguien se esfuerce porque eres lo mejor que le va a pasar",
 ];
