@@ -127,7 +127,7 @@ const fotos = [
 
 const frasesIniciales = [
     "Toca la pantalla",
-    "Te amo mucho ☝️🤓"
+    "Te amo mucho"
 ];
 
 const DiccionarioFechas = {
