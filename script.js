@@ -253,7 +253,7 @@ const DiccionarioFechas = {
         "Siempre te amo cada vez mas"
     ],
     "28-12-2026": [
-        "Te adoro vida mia"
+        "Te adoro vida mia",
         "Te amo mucho mi vida hermosa",
         "Gracias por estar conmigo",
         "Gracias por compartir conmigo",
